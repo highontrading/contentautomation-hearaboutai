@@ -102,7 +102,7 @@ window.setup = async (spec) => {
   // beats timing
   let t=spec.layout==='clip'?0:0.9; beatsT = spec.beats.map(b=>{ const s=t; t+=b.seconds; return {s, e:t, text:b.text}; });
   $('bars').innerHTML = spec.beats.map(()=>'<div><i></i></div>').join('');
-  $('source').textContent = spec.source || '';
+  $('source').style.display = 'none';  // sources go in the caption, never on the video
   await document.fonts.ready;
   const total = (CLIP && spec.duration) ? Math.max(spec.duration, t) : t;
   return { duration: total + END, panel: hole };

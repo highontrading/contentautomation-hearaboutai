@@ -1,14 +1,20 @@
-Google's new Gemini agent can work through your to-do list while you get on with your day. 🤯
+Google just launched a new Gemini agent that can work through your to do list in the background while you get on with your day.
 
-You hand it a list of tasks, like calling the pharmacy for closing hours or checking your emails for RSVPs, and it keeps working on them in the background, all in one ongoing conversation.
+Instead of answering one question at a time, the agent takes a whole list of tasks and keeps working on them inside one continuous conversation. In Google's own demo, you ask it to call the pharmacy for closing hours, check your emails for Saturday game RSVPs and order paper towels for Monday delivery, and it handles each one while you do something else.
 
-In Google's demo, it sorts the items in a photo, logs them in a Google Sheet and gets an email draft ready in Gmail.
+It can also understand what it sees. In another demo, it looks at a photo of boxes being sorted for a local food shelter, logs the items in a Google Sheet and prepares an email draft in Gmail, ready for you to review and send.
 
-It's free for eligible users in the US, Canada, Australia and South Korea, on Android, iOS, web, Mac and Windows, with more countries coming early next year. Look for the new "Agent" tab in the Gemini app.
+The agent is rolling out now for free to eligible users in the US, Canada, Australia and South Korea. It works on Android, iOS, the web, Mac and Windows, and Google says more countries are coming early next year. To try it, open the Gemini app and look for the new Agent tab in the menu.
 
-Would you let an AI agent run your errands? 👇
+This is a big step toward AI that actually does things for you instead of just answering questions. The real test will be how much people trust an assistant to make calls, read their email and spend money on their behalf.
 
+Would you let an AI agent run your daily errands? Tell us in the comments.
+
+Source: Google (blog.google)
 Video: Google
-Follow @hearaboutai for everything happening in AI & tech.
 
-#artificialintelligence #gemini #google #aiagents #technology
+Follow @hearaboutai for everything happening in AI and tech, every day.
+
+@google @googledeepmind
+
+#artificialintelligence #ai #gemini #google #googlegemini #aiagents #agenticai #technews #technology #tech #futureoftech #productivity #ainews

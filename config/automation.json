@@ -1,0 +1,4 @@
+{
+  "enabled": true,
+  "note": "Set enabled to false to pause all automatic posting. Scheduled runs check this before publishing."
+}

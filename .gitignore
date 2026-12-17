@@ -1,6 +1,7 @@
 node_modules/
 out/
+runs/
+.env
 *.mp4
 *.png
 !brand/*.png
-.env

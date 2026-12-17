@@ -70,7 +70,7 @@ window.setup = async (spec) => {
         <div class="shade"></div><div class="dots"></div>
         <div class="bottom"><div class="tagrow"><img src="${LOGO}">${s.kicker?`<span class="kicker">${esc(s.kicker)}</span>`:''}</div>
         <h1>${mark(s.headline)}</h1></div>
-        ${s.credit?`<div class="credit">${esc(s.credit)}</div>`:''}<div class="swipe">SWIPE →</div></section>`;
+        <div class="swipe">SWIPE →</div></section>`;
     if (s.type==='follow') return `<section class="slide follow"><div class="bgimg"></div><div class="fade"></div>
         <div class="inner"><h2>${mark(s.text||'We share everything happening in *AI & tech*, every day.')}</h2><span class="btn">FOLLOW @HEARABOUTAI</span></div></section>`;
     // content slide: title + paragraphs / bullets / logo chips

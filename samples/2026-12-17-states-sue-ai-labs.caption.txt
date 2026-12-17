@@ -1,14 +1,19 @@
-Four US states just sued the world's biggest AI labs, and they want a judge to step in before the next "high-risk" model ships.
+Four US states have taken the biggest names in AI to federal court, and they want a judge to step in before the next generation of powerful models is released.
 
-The attorneys general of Kentucky, New Hampshire, New Mexico and Rhode Island filed the lawsuit on December 16 in federal court in Rhode Island. It names nine companies: OpenAI, Anthropic, Google, Meta and SpaceX, plus Chinese labs Alibaba, DeepSeek, Moonshot AI and Z.ai.
+The attorneys general of Kentucky, New Hampshire, New Mexico and Rhode Island filed the lawsuit on December 16 in federal court in Rhode Island. It names nine companies: OpenAI, Anthropic, Google and its parent Alphabet, Meta and SpaceX, along with four Chinese companies, Alibaba, DeepSeek, Moonshot AI and Z.ai.
 
-The states want independent third-party oversight of high-risk AI models, protection for employees who raise safety concerns, and mandatory reporting of incidents and near misses. They've also asked for a fast-tracked court order against the five US companies.
+The states are asking the court to require independent third party oversight of high risk AI models, protection for employees who raise safety concerns, and mandatory reporting of safety incidents and near misses. They have also filed a motion for an expedited preliminary injunction against the five US companies.
 
-Anthropic says it disagrees with the claims but supports strong government oversight of AI. OpenAI pointed to steps it has already taken, including stronger testing and independent expert reviews.
+The companies are pushing back. Anthropic says it disagrees with the claims in the lawsuit but supports strong government oversight of AI. OpenAI pointed to steps it has already taken, including stronger testing environments and allowing independent experts to assess its work.
 
-Should AI labs need outside approval before releasing new models? 👇
+This is one of the first times states have teamed up to go after AI labs over safety rather than privacy or copyright. If a judge agrees, it could change how and when new AI models reach the public.
 
-Sources: Reuters, CNBC, CBS News, NPR
-Follow @hearaboutai for everything happening in AI & tech.
+Should AI companies need outside approval before releasing new models? Tell us what you think in the comments.
 
-#artificialintelligence #technology #openai #anthropic #ainews
+Source: Reuters, CNBC, CBS News, NPR, The New York Times
+
+Follow @hearaboutai for everything happening in AI and tech, every day.
+
+@openai @anthropicai @google @meta
+
+#artificialintelligence #ai #aisafety #openai #anthropic #google #meta #deepseek #technews #ainews #technology #tech #airegulation #lawsuit

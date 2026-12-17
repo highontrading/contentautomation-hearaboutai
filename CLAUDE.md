@@ -1,0 +1,142 @@
+# Hear About AI: content automation
+
+This repo makes and publishes posts for the **Hear About AI** Instagram account (@hearaboutai)
+and Facebook Page. Topics: AI and its use in every industry (finance, health, law, gaming,
+education, tax, creative work...), consumer tech, gaming, big tech companies and their CEOs.
+Audience: mostly US. Tone: clear, curious, plain English, never hype or clickbait lies.
+
+## Accounts and access
+
+| | ID |
+|---|---|
+| Facebook Page "Hear About AI" | `1552206884649352` |
+| Instagram @hearaboutai | `17841438395203333` |
+
+- The Meta System User token is a network secret on the cloud environment **haa-automation**.
+  The proxy adds it to requests to `graph.facebook.com`. It is not in any file or variable.
+- `hap/graph.py` fetches the Page token at runtime. **Never print, log or save any token.**
+- Instagram allows 100 API posts per 24 hours. We post about 10.
+
+## Repo map
+
+| Path | What |
+|---|---|
+| `brand/` | Logo, fonts (Sora, Inter), colours (`brand.json`), halftone textures |
+| `render/reel.html`, `render/render-reel.mjs` | Reel template and renderer (1080x1920 MP4) |
+| `render/carousel.html`, `render/render-carousel.mjs` | Carousel template and renderer (1080x1350 JPEG) |
+| `hap/post.py` | Render, check caption, publish to Instagram then Facebook |
+| `hap/publish.py`, `hap/graph.py` | Graph API publishing code |
+| `config/automation.json` | `"enabled": false` pauses all posting |
+| `samples/` | Approved example specs, captions and assets |
+| `docs/competitor-analysis-getintoai.md` | What works for the biggest page in this niche |
+
+## Brand rules (approved templates, do not redesign during runs)
+
+- Colours: background `#050608`, text `#F2EFEA`, accent `#9CC8DA`. Accent words in specs are written `*like this*`.
+- **No sources, credits or URLs on images or videos.** Sources go only in the caption.
+- Reels: real footage. Use `"layout": "clip"`: logo, optional kicker, headline above the clip,
+  1 to 4 short captions (`beats`) under it. Keep Reels **10 to 30 seconds**.
+- Carousels: 5 to 8 slides. Slide 1 a real photo cover, then content slides, last slide `{"type":"follow"}`.
+- Headlines: one sentence, under about 16 words, 1 to 3 accent words.
+
+---
+
+# Scheduled posting run
+
+Each scheduled run makes and publishes **exactly one post**, then stops. Work in a fresh folder
+`runs/<YYYYMMDD-HHMM>-<slug>/` (git ignored). Do not edit code, commit or push during a run.
+
+### 0. Setup
+```bash
+python3 -c "import json;print(json.load(open('config/automation.json'))['enabled'])"   # false: stop now
+pip install -q yt-dlp 2>/dev/null || true
+python3 -m hap.post --recent        # what we already posted: never repeat a story
+```
+
+### 1. Find candidate stories (free sources)
+- **Google News RSS** (works without keys), last 24 hours, several queries, for example:
+  `curl -s "https://news.google.com/rss/search?q=<query>+when:1d&hl=en-US&gl=US&ceid=US:en"`
+  Queries: `artificial intelligence`, `OpenAI OR Anthropic OR Gemini OR Meta AI`, `NVIDIA OR Apple OR Microsoft OR Tesla`,
+  `AI gaming OR video game`, `AI finance OR AI banking OR AI tax`, `AI healthcare`, `robot OR humanoid`, `AI startup funding`.
+- **Hacker News** top stories: `https://hacker-news.firebaseio.com/v0/topstories.json` then `/v0/item/<id>.json`.
+- **Official company blogs and newsrooms** (blog.google, openai.com/news, anthropic.com/news, nvidianews.nvidia.com,
+  apple.com/newsroom, about.fb.com/news, microsoft.com/en-us/research/blog, etc.).
+- **Official YouTube channels** (list with `yt-dlp --flat-playlist --playlist-end 8 --print "%(id)s | %(title)s | %(duration)s" https://www.youtube.com/@<channel>/videos`):
+  `@Google`, `@googledeepmind`, `@OpenAI`, `@anthropic-ai`, `@NVIDIA`, `@Apple`, `@Microsoft`, `@Meta`, `@BostonDynamics`, `@Tesla`, `@Samsung`.
+- Reddit, X and Bluesky are **blocked** from this environment without accounts. Do not try to get around that.
+
+### 2. Pick one story
+- Fresh (published in the last 36 hours), and interesting to a broad audience: big launches, CEO news, lawsuits,
+  money, jobs, "AI in industry X" stories, gaming and consumer tech.
+- **Fact check: confirmed by at least 2 reliable outlets (Reuters, AP, Bloomberg, CNBC, NYT, WSJ, BBC, The Verge,
+  TechCrunch, Wired, Axios, CNN...) or by the company's own announcement.**
+  Ignore "AI daily digest" sites and blogs that summarise other sources: they have published made up stories.
+- Not already posted (compare with `--recent`), and not the same topic as the last 2 posts.
+- Prefer a story you can get a **real visual** for (step 3). If nothing qualifies, **post nothing** and say why.
+
+### 3. Get the visual (allowed sources only)
+Allowed: the company's own images and videos (blog posts, newsroom, press kit, official YouTube channel),
+government and public domain images, Wikimedia Commons files with a free licence (public domain, CC0, CC BY, CC BY-SA),
+company logos from the `simple-icons` npm package.
+**Not allowed:** photos from news articles (usually Getty, AP, Reuters, AFP, Bloomberg), stock photo sites,
+and other creators' videos.
+
+- Company blog videos: find `.mp4` links in the page HTML (`curl -sL -A "Mozilla/5.0" <url>`).
+- YouTube clip (official channel only), best 10 to 30 seconds:
+  `yt-dlp -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]" --download-sections "*00:12-00:38" -o clip.mp4 <url>`
+- Wikimedia Commons search (send a User-Agent or you get HTTP 429):
+  `curl -s -G -A "HearAboutAIBot/0.1 (https://www.instagram.com/hearaboutai/)" https://commons.wikimedia.org/w/api.php --data-urlencode "action=query" --data-urlencode "format=json" --data-urlencode "generator=search" --data-urlencode "gsrnamespace=6" --data-urlencode "gsrlimit=5" --data-urlencode "gsrsearch=<terms>" --data-urlencode "prop=imageinfo" --data-urlencode "iiprop=url|size|extmetadata" --data-urlencode "iiurlwidth=1600"`
+  Check `LicenseShortName` in the result.
+- Logos: `npm pack simple-icons` then use `package/icons/<name>.svg`.
+- Look at the visual before using it (extract a frame with ffmpeg and view it).
+
+### 4. Choose the format
+- **Reel** when you have a real video clip (preferred, about 2 of every 3 posts).
+- **Carousel** when you have a strong photo and a story with several facts (lists, lawsuits, launches with many features).
+- Check the clip for sound: `ffprobe -v error -select_streams a -show_entries stream=codec_name -of csv=p=0 clip.mp4`.
+  If it has meaningful sound, set `"audio": true` in `media`.
+
+### 5. Write the spec
+Reel (`samples/2026-12-17-gemini-agent-reel.json` is the approved example):
+```json
+{ "layout": "clip", "kicker": "NEW", "headline": "... *accent* ...",
+  "media": { "type": "video", "src": "clip.mp4", "audio": true }, "duration": 18.0,
+  "beats": [ { "text": "... *accent* ...", "seconds": 6.0 } ] }
+```
+Kickers: `JUST IN`, `NEW`, `BREAKING` (only for truly big news), `WATCH`, or none. `duration` = clip length.
+Beats should add up to the duration.
+
+Carousel (`samples/2026-12-17-states-sue-ai-labs.json` is the approved example): slide types `cover`
+(`image`, `headline`, `kicker`, `focus`), content (`label`, `title`, `body` list, `bullets` list, `logos` list), `follow`.
+
+### 6. Write the caption (`caption.txt`)
+House rules, checked automatically by `hap.post` (a caption that breaks them is rejected):
+- **150 to 300 words**, detailed and factual. Every claim must be in your sources.
+- **No emojis. No dashes of any kind** (no `-`, en dash or em dash). Rephrase hyphenated words: "high risk", "to do list".
+- 8 to 20 hashtags, at most 15 @mentions.
+
+Structure:
+1. Hook: one or two sentences that say what happened and why it matters.
+2. Two to four short paragraphs of detail: who, what, when, where, numbers, quotes.
+3. One paragraph on why it matters or what happens next.
+4. A question for the comments.
+5. `Source: <outlet>, <outlet>` and, for Reels, `Video: <company>`.
+6. `Follow @hearaboutai for everything happening in AI and tech, every day.`
+7. @mentions of the companies or people involved. Check each one first with
+   `python3 -m hap.post --handles <handle> <handle>` and only use handles that return a number.
+8. Hashtags on the last line: broad (`#artificialintelligence #ai #technology #tech #technews #ainews`) plus specific ones.
+
+### 7. Check, then publish
+```bash
+python3 -m hap.post runs/<folder>/spec.json --caption runs/<folder>/caption.txt --dry-run
+```
+Look at 2 or 3 frames or slides from `out/`, fix anything that looks wrong (text overflow, black clip, bad crop). Then:
+```bash
+python3 -m hap.post runs/<folder>/spec.json --caption runs/<folder>/caption.txt
+```
+It publishes to Instagram first, then Facebook. If Instagram fails, retry once at most. A Facebook failure is reported
+in `fb_error` and does not need a retry.
+
+### 8. Report
+End with: the story, the format, the Instagram link from the output, and the Facebook result.
+If nothing was posted, say why.

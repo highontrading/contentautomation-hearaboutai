@@ -5,3 +5,4 @@ runs/
 *.mp4
 *.png
 !brand/*.png
+__pycache__/

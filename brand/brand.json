@@ -1,0 +1,18 @@
+{
+  "name": "Hear About AI",
+  "handle": "@hearaboutai",
+  "colors": {
+    "bg": "#050608",
+    "ink": "#F2EFEA",
+    "accent": "#9CC8DA",
+    "accentDeep": "#5A7483",
+    "muted": "#8A9197",
+    "glow": "#EFEBE6"
+  },
+  "fonts": {
+    "headline": "Sora (600/700/800)",
+    "body": "Inter (400/500/600)"
+  },
+  "logo": "brand/logo-white.png",
+  "reel": { "width": 1080, "height": 1920, "fps": 30 }
+}

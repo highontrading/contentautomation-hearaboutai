@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Sora; font-weight: 600; src: url(../brand/fonts/sora-latin-600-normal.woff2); }
+  @font-face { font-family: Sora; font-weight: 700; src: url(../brand/fonts/sora-latin-700-normal.woff2); }
+  @font-face { font-family: Sora; font-weight: 800; src: url(../brand/fonts/sora-latin-800-normal.woff2); }
+  @font-face { font-family: InterB; font-weight: 400; src: url(../brand/fonts/Inter-Regular.otf); }
+  @font-face { font-family: InterB; font-weight: 500; src: url(../brand/fonts/Inter-Medium.otf); }
+  @font-face { font-family: InterB; font-weight: 600; src: url(../brand/fonts/Inter-SemiBold.otf); }
+  :root { --bg:#050608; --ink:#F2EFEA; --accent:#9CC8DA; --deep:#5A7483; --muted:#8A9197; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; background:transparent; overflow:hidden; }
+  #bg { position:absolute; inset:0; }
+  #stage { position:absolute; inset:0; color:var(--ink); }
+  #logo { position:absolute; top:150px; left:50%; width:470px; transform:translateX(-50%); }
+  #kicker { position:absolute; top:286px; left:50%; transform:translateX(-50%); font:600 26px/1 Sora; letter-spacing:6px;
+            color:#050608; background:var(--accent); border-radius:999px; padding:14px 26px 14px 32px; font-weight:700; white-space:nowrap; }
+  #headline { position:absolute; top:370px; left:70px; right:70px; height:390px; display:flex; align-items:center; justify-content:center;
+              text-align:center; font:700 64px/1.13 Sora; letter-spacing:-1px; }
+  #headline .w { display:inline-block; }
+  .accent { color:var(--accent); }
+  #panel { position:absolute; left:60px; top:770px; width:960px; height:540px; border-radius:32px; overflow:hidden; }
+  #panel.card { height:600px; background:linear-gradient(160deg, rgba(20,26,31,.92), rgba(8,10,13,.92)); border:2px solid rgba(156,200,218,.28); }
+  #panel img { width:100%; height:100%; object-fit:cover; }
+  #panelText { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:50px 70px;
+               font:700 52px/1.2 Sora; }
+  #panelText .num { display:block; font:800 30px/1 Sora; color:var(--accent); letter-spacing:4px; margin-bottom:26px; }
+  #caption { position:absolute; left:80px; right:80px; top:1350px; min-height:150px; text-align:center; font:500 42px/1.3 InterB; color:var(--ink); }
+  #bars { position:absolute; left:80px; right:80px; top:1325px; display:flex; gap:10px; }
+  #bars div { flex:1; height:5px; border-radius:3px; background:rgba(242,239,234,.18); overflow:hidden; }
+  #bars div i { display:block; height:100%; width:0; background:var(--accent); }
+  #source { position:absolute; left:50%; top:1440px; transform:translateX(-50%); max-width:920px; text-align:center; font:500 26px/1.3 InterB; color:#B9C2C8; background:rgba(5,6,8,.85); padding:12px 22px; border-radius:14px; white-space:nowrap; }
+  #end { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; opacity:0; }
+  #end img { width:640px; }
+  #end p { margin-top:46px; font:600 48px/1.3 Sora; text-align:center; color:var(--ink); }
+  #end { background:radial-gradient(ellipse at center, rgba(5,6,8,.92) 30%, rgba(5,6,8,0) 75%); }
+  #end small { margin-top:26px; font:500 30px/1 InterB; color:var(--accent); letter-spacing:2px; }
+</style>
+</head>
+<body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<div id="stage">
+  <img id="logo" src="../brand/logo-white.png">
+  <div id="kicker"></div>
+  <div id="headline"></div>
+  <div id="panel"><div id="panelText"></div></div>
+  <div id="bars"></div>
+  <div id="caption"></div>
+  <div id="source"></div>
+</div>
+<div id="end"><img src="../brand/logo-white.png"><p>Everything happening in<br><span class="accent">AI &amp; tech</span>, daily.</p><small>FOLLOW @HEARABOUTAI</small></div>
+<script>
+const W=1080,H=1920, END=2.6;
+let S, beatsT=[], hole=null;
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const mark=s=>esc(s).replace(/\*([^*]+)\*/g,'<span class="accent">$1</span>');
+
+window.setup = async (spec) => {
+  S = spec;
+  $('kicker').textContent = spec.kicker || '';
+  $('kicker').style.display = spec.kicker ? '' : 'none';
+  // headline split into words, keeping accent spans
+  const html = mark(spec.headline);
+  const tmp = document.createElement('div'); tmp.innerHTML = html;
+  const out = [];
+  tmp.childNodes.forEach(n => {
+    const acc = n.nodeType===1;
+    n.textContent.split(/(\s+)/).forEach(w => {
+      if (!w) return;
+      if (/^\s+$/.test(w)) out.push(' ');
+      else out.push(`<span class="w${acc?' accent':''}">${esc(w)}</span>`);
+    });
+  });
+  $('headline').innerHTML = '<div id="hl">'+out.join('')+'</div>';
+  // shrink headline font to fit box
+  let fs=68; const hb=$('headline');
+  while (fs>40) { hb.style.fontSize=fs+'px'; const hl=document.getElementById('hl'); if (hl.offsetHeight<=390) break; fs-=2; }
+  // media
+  const p=$('panel');
+  if (spec.media && spec.media.type==='image') { const im=new Image(); im.src=spec.media.src; im.id='pimg'; p.prepend(im); await im.decode().catch(()=>{}); }
+  if (!spec.media) { p.classList.add('card'); $('bars').style.top='1395px'; }
+  hole = (spec.media && spec.media.type==='video') ? {x:60,y:770,w:960,h:540,r:32} : null;
+  // beats timing
+  let t=0.9; beatsT = spec.beats.map(b=>{ const s=t; t+=b.seconds; return {s, e:t, text:b.text}; });
+  $('bars').innerHTML = spec.beats.map(()=>'<div><i></i></div>').join('');
+  $('source').textContent = spec.source || '';
+  await document.fonts.ready;
+  return { duration: t + END };
+};
+
+// halftone background
+const ctx=$('bg').getContext('2d');
+function drawBg(t){
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#050608'; ctx.fillRect(0,0,W,H);
+  const blobs=[
+    {x:900+120*Math.sin(t*.35), y:380+90*Math.cos(t*.27), r:520, k:1.0},
+    {x:120+100*Math.cos(t*.31), y:1650+120*Math.sin(t*.22), r:560, k:.95},
+    {x:980+80*Math.sin(t*.2+1), y:1250+140*Math.cos(t*.3), r:380, k:.55},
+    {x:140+90*Math.sin(t*.25+2), y:520+100*Math.sin(t*.18), r:340, k:.5},
+  ];
+  const step=18;
+  for (let y=step/2; y<H; y+=step) for (let x=step/2; x<W; x+=step) {
+    let v=0; for (const b of blobs){ const dx=x-b.x, dy=(y-b.y)*.8; v+=b.k*Math.exp(-(dx*dx+dy*dy)/(b.r*b.r)); }
+    // keep the reading area calm
+    const cy=Math.abs(y-1030)/700, cx=Math.abs(x-540)/540;
+    v*= 0.12+0.88*clamp(Math.max(cy*cy*cy, cx*cx*0.5));
+    v*=1-0.9*Math.exp(-(((x-540)/330)**2+((y-215)/150)**2));  // calm spot behind logo + kicker
+    v=clamp((v-0.18)*1.7); if (v<0.06) continue;
+    const r=(step/2-1)*Math.pow(v,.75);
+    const c=v>0.55? [239,235,230] : [Math.round(70+v*120),Math.round(95+v*120),Math.round(110+v*110)];
+    ctx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${0.2+0.75*v})`;
+    ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.fill();
+  }
+  if (hole){ // punch a rounded hole for the video underneath
+    ctx.save(); ctx.globalCompositeOperation='destination-out'; ctx.beginPath();
+    ctx.roundRect(hole.x,hole.y,hole.w,hole.h,hole.r); ctx.fill(); ctx.restore();
+  }
+}
+
+window.draw = (t) => {
+  const D = beatsT.length? beatsT[beatsT.length-1].e : 5;
+  drawBg(t);
+  const intro=ease(t/0.6);
+  $('logo').style.opacity=intro; $('kicker').style.opacity=intro;
+  document.querySelectorAll('#headline .w').forEach((w,i)=>{ const k=ease((t-0.05-i*0.035)/0.45); w.style.opacity=k; w.style.transform=`translateY(${(1-k)*24}px)`; });
+  const pk=ease((t-0.35)/0.6); const p=$('panel'); p.style.opacity=pk; p.style.transform=`translateY(${(1-pk)*40}px)`;
+  const im=document.getElementById('pimg'); if (im) im.style.transform=`scale(${1.04+0.06*(t/D)})`;
+  // beats
+  const cur = beatsT.findIndex(b=>t>=b.s && t<b.e);
+  const bars=document.querySelectorAll('#bars i');
+  beatsT.forEach((b,i)=>{ bars[i].style.width = (clamp((t-b.s)/(b.e-b.s))*100)+'%'; });
+  const target = S.media ? $('caption') : $('panelText');
+  if (cur>=0){
+    const b=beatsT[cur], k=ease((t-b.s)/0.35), out=clamp((b.e-t)/0.25);
+    const num = S.media ? '' : `<span class="num">${String(cur+1).padStart(2,'0')} / ${String(beatsT.length).padStart(2,'0')}</span>`;
+    const html = '<div>' + num + mark(b.text) + '</div>';
+    if (target.dataset.i!=cur){ target.innerHTML=html; target.dataset.i=cur; }
+    target.style.opacity=Math.min(k,out); target.style.transform=`translateY(${(1-k)*26}px)`;
+  } else target.style.opacity=0;
+  $('source').style.opacity=ease((t-1)/0.6);
+  // end card
+  const ek=ease((t-D)/0.5);
+  $('stage').style.opacity=1-ek; $('end').style.opacity=ek;
+  $('end').style.transform=`scale(${0.96+0.04*ek})`;
+  if (hole && t>=D) { hole = null; }  // end card covers the video
+};
+</script>
+</body>
+</html>

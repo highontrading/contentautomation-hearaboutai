@@ -1,0 +1,13 @@
+{
+  "kicker": "JUST IN",
+  "headline": "Google will pay *$1 billion* for giving Gemini to kids without their parents' OK",
+  "beats": [
+    { "text": "The FTC says Google opened *Gemini* to children under 13 without parental consent.", "seconds": 3.6 },
+    { "text": "It's the *largest children's privacy settlement* ever under US law.", "seconds": 3.2 },
+    { "text": "Google must *delete* kids' data collected through Gemini without consent.", "seconds": 3.4 },
+    { "text": "Parents and schools get an *off switch* for AI Overviews and AI Mode.", "seconds": 3.4 },
+    { "text": "Should kids be using *AI chatbots* at all?", "seconds": 2.6 }
+  ],
+  "source": "Sources: FTC settlement via Fortune, The Hill, The Next Web",
+  "media": null
+}

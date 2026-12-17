@@ -1,0 +1,13 @@
+{
+  "layout": "clip",
+  "kicker": "NEW",
+  "headline": "Google just launched a *Gemini agent* that works through your to-do list in the background",
+  "media": { "type": "video", "src": "assets/gemini-agent-clip.mp4", "source_urls": ["https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/vega_blog_inline2_261212d_blog.mp4", "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/vega_blog_inline3_261213a_blog.mp4"] },
+  "duration": 19.0,
+  "beats": [
+    { "text": "Give it a list of tasks and it works on them *while you do other things*", "seconds": 6.0 },
+    { "text": "It can sort what it sees, log it in a *Google Sheet* and draft the email", "seconds": 7.0 },
+    { "text": "Free for eligible users in the *US, Canada, Australia and South Korea*", "seconds": 6.0 }
+  ],
+  "source": "Video: Google · Source: blog.google"
+}

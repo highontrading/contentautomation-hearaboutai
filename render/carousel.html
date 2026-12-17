@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Sora; font-weight: 600; src: url(../brand/fonts/sora-latin-600-normal.woff2); }
+  @font-face { font-family: Sora; font-weight: 700; src: url(../brand/fonts/sora-latin-700-normal.woff2); }
+  @font-face { font-family: Sora; font-weight: 800; src: url(../brand/fonts/sora-latin-800-normal.woff2); }
+  @font-face { font-family: InterB; font-weight: 400; src: url(../brand/fonts/Inter-Regular.otf); }
+  @font-face { font-family: InterB; font-weight: 500; src: url(../brand/fonts/Inter-Medium.otf); }
+  @font-face { font-family: InterB; font-weight: 600; src: url(../brand/fonts/Inter-SemiBold.otf); }
+  :root { --bg:#050608; --ink:#F2EFEA; --accent:#9CC8DA; --muted:#8A9197; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1350px; background:var(--bg); overflow:hidden; color:var(--ink); }
+  .slide { position:absolute; inset:0; display:none; overflow:hidden; background:var(--bg); }
+  .slide.on { display:block; }
+  .accent { color:var(--accent); }
+  /* halftone texture used across slides */
+  .dots { position:absolute; inset:0; pointer-events:none;
+          background-image: radial-gradient(circle, rgba(239,235,230,.9) 0 2.6px, transparent 3px); background-size:16px 16px; }
+  /* cover */
+  .cover .photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .cover .shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(5,6,8,0) 25%, rgba(5,6,8,.55) 48%, rgba(5,6,8,.96) 70%, #050608 100%); }
+  .cover .dots { top:auto; height:300px; bottom:0; opacity:.16;
+                 -webkit-mask-image: linear-gradient(0deg, #000, transparent); }
+  .cover .bottom { position:absolute; left:64px; right:64px; bottom:92px; }
+  .cover .tagrow { display:flex; align-items:center; gap:22px; margin-bottom:30px; }
+  .cover .tagrow img { height:46px; }
+  .kicker { font:700 24px/1 Sora; letter-spacing:5px; color:#050608; background:var(--accent); padding:12px 20px 12px 24px; border-radius:999px; }
+  .cover h1 { font:800 74px/1.06 Sora; letter-spacing:-2px; }
+  .cover .swipe { position:absolute; right:64px; bottom:40px; font:600 22px/1 InterB; letter-spacing:4px; color:var(--muted); }
+  .cover .credit { position:absolute; left:64px; bottom:40px; font:400 19px/1 InterB; color:rgba(242,239,234,.45); }
+  /* content slides */
+  .content .glow { position:absolute; right:-260px; top:-300px; width:900px; height:900px; opacity:.35;
+                   background:url(../brand/halftone-glow.jpg) center/cover; -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 68%); }
+  .content .inner { position:absolute; left:80px; right:80px; top:0; bottom:150px; display:flex; flex-direction:column; justify-content:center; }
+  .content .num { font:800 30px/1 Sora; letter-spacing:4px; color:var(--accent); margin-bottom:28px; }
+  .content h2 { font:700 66px/1.12 Sora; letter-spacing:-1px; margin-bottom:38px; }
+  .content p { font:400 40px/1.45 InterB; color:#D9D6D0; margin-bottom:24px; }
+  .content p b { font-weight:600; color:var(--ink); }
+  .content ul { list-style:none; margin-bottom:30px; }
+  .content li { font:500 38px/1.35 InterB; color:#D9D6D0; padding:18px 0 18px 46px; position:relative; border-top:1px solid rgba(242,239,234,.1); }
+  .content li::before { content:''; position:absolute; left:4px; top:34px; width:16px; height:16px; border-radius:50%; background:var(--accent); }
+  .logos { display:flex; flex-wrap:wrap; gap:22px; margin:6px 0 40px; }
+  .logos span { display:flex; align-items:center; gap:14px; font:600 30px/1 InterB; background:rgba(242,239,234,.07); border:1px solid rgba(242,239,234,.14); padding:16px 24px; border-radius:16px; }
+  .logos img { height:34px; filter:invert(1); }
+  .foot { position:absolute; left:80px; right:80px; bottom:62px; display:flex; justify-content:space-between; align-items:center; }
+  .foot img { height:34px; opacity:.9; }
+  .foot span { font:500 24px/1 InterB; color:var(--muted); letter-spacing:2px; }
+  /* follow slide */
+  .follow .bgimg { position:absolute; left:0; right:0; top:-60px; height:1080px; background:url(../brand/brand-reference.jpg) center/cover; }
+  .follow .fade { position:absolute; left:0; right:0; bottom:0; height:620px; background:linear-gradient(180deg, rgba(5,6,8,0), rgba(5,6,8,.9) 45%, #050608); }
+  .follow .inner { position:absolute; left:80px; right:80px; bottom:150px; text-align:center; }
+  .follow h2 { font:700 58px/1.18 Sora; letter-spacing:-1px; text-shadow:0 2px 30px #000; }
+  .follow .btn { display:inline-block; margin-top:40px; font:700 30px/1 Sora; letter-spacing:2px; color:#050608; background:var(--ink); padding:24px 40px; border-radius:999px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const mark=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<span class="accent">$1</span>');
+const LOGO='../brand/logo-white.png';
+window.setup = async (spec) => {
+  const n = spec.slides.length;
+  document.getElementById('root').innerHTML = spec.slides.map((s,i)=>{
+    const foot = `<div class="foot"><img src="${LOGO}"><span>${i+1} / ${n}</span></div>`;
+    if (s.type==='cover') return `<section class="slide cover">
+        <img class="photo" src="${s.image}" style="object-position:${s.focus||'center'}">
+        <div class="shade"></div><div class="dots"></div>
+        <div class="bottom"><div class="tagrow"><img src="${LOGO}">${s.kicker?`<span class="kicker">${esc(s.kicker)}</span>`:''}</div>
+        <h1>${mark(s.headline)}</h1></div>
+        ${s.credit?`<div class="credit">${esc(s.credit)}</div>`:''}<div class="swipe">SWIPE →</div></section>`;
+    if (s.type==='follow') return `<section class="slide follow"><div class="bgimg"></div><div class="fade"></div>
+        <div class="inner"><h2>${mark(s.text||'We share everything happening in *AI & tech*, every day.')}</h2><span class="btn">FOLLOW @HEARABOUTAI</span></div></section>`;
+    // content slide: title + paragraphs / bullets / logo chips
+    const logos = s.logos ? `<div class="logos">${s.logos.map(l=>`<span>${l.icon?`<img src="${l.icon}">`:''}${esc(l.name)}</span>`).join('')}</div>` : '';
+    const paras = (s.body||[]).map(p=>`<p>${mark(p)}</p>`).join('');
+    const bullets = s.bullets ? `<ul>${s.bullets.map(b=>`<li>${mark(b)}</li>`).join('')}</ul>` : '';
+    return `<section class="slide content"><div class="glow"></div><div class="inner">
+        ${s.label?`<div class="num">${esc(s.label)}</div>`:''}<h2>${mark(s.title)}</h2>${logos}${bullets}${paras}</div>${foot}</section>`;
+  }).join('');
+  await Promise.all([...document.images].map(im=>im.decode().catch(()=>{})));
+  await document.fonts.ready;
+  return { slides: n };
+};
+window.show = (i) => document.querySelectorAll('.slide').forEach((el,k)=>el.classList.toggle('on', k===i));
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "slides": [
+    { "type": "cover", "image": "assets/courtroom-providence.jpg", "focus": "center 30%", "kicker": "JUST IN",
+      "headline": "4 US states are suing *OpenAI, Anthropic, Google* and Meta over “high-risk” AI",
+      "credit": "Photo: Carol M. Highsmith, Library of Congress (public domain)" },
+    { "label": "THE CASE", "title": "Four states just took AI's biggest labs to *federal court*",
+      "body": ["The attorneys general of **Kentucky, New Hampshire, New Mexico and Rhode Island** filed the lawsuit on December 16 in federal court in Rhode Island.",
+               "They're asking a judge to force new safety rules on the most powerful AI models."] },
+    { "label": "WHO'S BEING SUED", "title": "*9 AI companies* are named",
+      "logos": [ {"name":"OpenAI"}, {"name":"Anthropic","icon":"assets/logo-anthropic.svg"}, {"name":"Google","icon":"assets/logo-google.svg"},
+                 {"name":"Meta","icon":"assets/logo-meta.svg"}, {"name":"SpaceX","icon":"assets/logo-spacex.svg"}, {"name":"Alibaba","icon":"assets/logo-alibabacloud.svg"},
+                 {"name":"DeepSeek","icon":"assets/logo-deepseek.svg"}, {"name":"Moonshot AI"}, {"name":"Z.ai"} ],
+      "body": ["That includes **four Chinese AI companies**, alongside the biggest US labs."] },
+    { "label": "WHAT THEY WANT", "title": "Safety checks *before* risky models ship",
+      "bullets": ["Independent *third-party oversight* of high-risk AI models",
+                  "Protection for employees who *raise safety concerns*",
+                  "Mandatory reporting of *incidents and near misses*"],
+      "body": ["They've also asked for a fast-tracked court order against the five US companies."] },
+    { "label": "WHAT THE COMPANIES SAY", "title": "The labs are *pushing back*",
+      "body": ["**Anthropic** says it disagrees with the claims, but supports strong government oversight of AI.",
+               "**OpenAI** pointed to steps it has already taken, like stronger testing and letting independent experts review its work."] },
+    { "type": "follow" }
+  ]
+}

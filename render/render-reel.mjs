@@ -21,7 +21,7 @@ const FPS = 30;
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
 await page.goto(pathToFileURL(resolve(here, 'reel.html')).href);
-const { duration } = await page.evaluate(s => window.setup(s), spec);
+const { duration, panel } = await page.evaluate(s => window.setup(s), spec);
 const frames = Math.ceil(duration * FPS);
 
 // --stills=0.5,4,12 : write PNG previews next to <out> instead of a video
@@ -46,8 +46,8 @@ else { args.push('-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo'); }
 const audioIn = idx;
 if (video) {
   filter = `color=c=0x050608:s=1080x1920:r=${FPS}:d=${duration}[base];` +
-    `[1:v]scale=960:540:force_original_aspect_ratio=increase,crop=960:540,setsar=1,fps=${FPS}[vid];` +
-    `[base][vid]overlay=60:770:shortest=1[b2];[b2][0:v]overlay=0:0:format=auto[v]`;
+    `[1:v]scale=${panel.w}:${panel.h}:force_original_aspect_ratio=increase,crop=${panel.w}:${panel.h},setsar=1,fps=${FPS}[vid];` +
+    `[base][vid]overlay=${panel.x}:${panel.y}:shortest=1[b2];[b2][0:v]overlay=0:0:format=auto[v]`;
 } else {
   filter = `color=c=0x050608:s=1080x1920:r=${FPS}:d=${duration}[base];[base][0:v]overlay=0:0:format=auto[v]`;
 }

@@ -52,7 +52,7 @@
 </div>
 <div id="end"><img src="../brand/logo-white.png"><p>Everything happening in<br><span class="accent">AI &amp; tech</span>, daily.</p><small>FOLLOW @HEARABOUTAI</small></div>
 <script>
-const W=1080,H=1920, END=2.6;
+const W=1080,H=1920; let END=2.6, CLIP=false;
 let S, beatsT=[], hole=null;
 const $=id=>document.getElementById(id);
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -78,19 +78,34 @@ window.setup = async (spec) => {
   });
   $('headline').innerHTML = '<div id="hl">'+out.join('')+'</div>';
   // shrink headline font to fit box
-  let fs=68; const hb=$('headline');
-  while (fs>40) { hb.style.fontSize=fs+'px'; const hl=document.getElementById('hl'); if (hl.offsetHeight<=390) break; fs-=2; }
+  let fs=spec.layout==='clip'?60:68; const hb=$('headline');
+  while (fs>40) { hb.style.fontSize=fs+'px'; const hl=document.getElementById('hl'); if (hl.offsetHeight<=(+hb.dataset.max||390)) break; fs-=2; }
   // media
   const p=$('panel');
   if (spec.media && spec.media.type==='image') { const im=new Image(); im.src=spec.media.src; im.id='pimg'; p.prepend(im); await im.decode().catch(()=>{}); }
   if (!spec.media) { p.classList.add('card'); $('bars').style.top='1395px'; }
+  CLIP = spec.layout==='clip';
   hole = (spec.media && spec.media.type==='video') ? {x:60,y:770,w:960,h:540,r:32} : null;
+  if (CLIP) {
+    END = spec.endCard ? 1.8 : 0;
+    const Y = 700, Hh = 608;
+    hole = {x:0, y:Y, w:1080, h:Hh, r:0};
+    Object.assign(p.style, {left:'0', top:Y+'px', width:'1080px', height:Hh+'px', borderRadius:'0'});
+    Object.assign($('headline').style, {top:'330px', height:'340px', alignItems:'flex-end'});
+    $('headline').dataset.max = '340';
+    $('kicker').style.top = '268px';
+    $('logo').style.top = '140px'; $('logo').style.width = '380px';
+    $('bars').style.display = 'none';
+    Object.assign($('caption').style, {top:(Y+Hh+48)+'px'});
+    Object.assign($('source').style, {top:(Y+Hh+250)+'px'});
+  }
   // beats timing
-  let t=0.9; beatsT = spec.beats.map(b=>{ const s=t; t+=b.seconds; return {s, e:t, text:b.text}; });
+  let t=spec.layout==='clip'?0:0.9; beatsT = spec.beats.map(b=>{ const s=t; t+=b.seconds; return {s, e:t, text:b.text}; });
   $('bars').innerHTML = spec.beats.map(()=>'<div><i></i></div>').join('');
   $('source').textContent = spec.source || '';
   await document.fonts.ready;
-  return { duration: t + END };
+  const total = (CLIP && spec.duration) ? Math.max(spec.duration, t) : t;
+  return { duration: total + END, panel: hole };
 };
 
 // halftone background
@@ -111,6 +126,7 @@ function drawBg(t){
     const cy=Math.abs(y-1030)/700, cx=Math.abs(x-540)/540;
     v*= 0.12+0.88*clamp(Math.max(cy*cy*cy, cx*cx*0.5));
     v*=1-0.9*Math.exp(-(((x-540)/330)**2+((y-215)/150)**2));  // calm spot behind logo + kicker
+    if (CLIP) v*=0.7;
     v=clamp((v-0.18)*1.7); if (v<0.06) continue;
     const r=(step/2-1)*Math.pow(v,.75);
     const c=v>0.55? [239,235,230] : [Math.round(70+v*120),Math.round(95+v*120),Math.round(110+v*110)];
@@ -118,18 +134,18 @@ function drawBg(t){
     ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.fill();
   }
   if (hole){ // punch a rounded hole for the video underneath
-    ctx.save(); ctx.globalCompositeOperation='destination-out'; ctx.beginPath();
+    ctx.save(); ctx.globalCompositeOperation='destination-out'; ctx.fillStyle='#000'; ctx.beginPath();
     ctx.roundRect(hole.x,hole.y,hole.w,hole.h,hole.r); ctx.fill(); ctx.restore();
   }
 }
 
 window.draw = (t) => {
-  const D = beatsT.length? beatsT[beatsT.length-1].e : 5;
+  const D = (CLIP && S.duration) ? Math.max(S.duration, beatsT.length? beatsT[beatsT.length-1].e : 0) : (beatsT.length? beatsT[beatsT.length-1].e : 5);
   drawBg(t);
   const intro=ease(t/0.6);
   $('logo').style.opacity=intro; $('kicker').style.opacity=intro;
   document.querySelectorAll('#headline .w').forEach((w,i)=>{ const k=ease((t-0.05-i*0.035)/0.45); w.style.opacity=k; w.style.transform=`translateY(${(1-k)*24}px)`; });
-  const pk=ease((t-0.35)/0.6); const p=$('panel'); p.style.opacity=pk; p.style.transform=`translateY(${(1-pk)*40}px)`;
+  const p=$('panel'); if (CLIP) { p.style.opacity=1; } else { const pk=ease((t-0.35)/0.6); p.style.opacity=pk; p.style.transform=`translateY(${(1-pk)*40}px)`; }
   const im=document.getElementById('pimg'); if (im) im.style.transform=`scale(${1.04+0.06*(t/D)})`;
   // beats
   const cur = beatsT.findIndex(b=>t>=b.s && t<b.e);

@@ -1,0 +1,14 @@
+Four US states just sued the world's biggest AI labs, and they want a judge to step in before the next "high-risk" model ships.
+
+The attorneys general of Kentucky, New Hampshire, New Mexico and Rhode Island filed the lawsuit on December 16 in federal court in Rhode Island. It names nine companies: OpenAI, Anthropic, Google, Meta and SpaceX, plus Chinese labs Alibaba, DeepSeek, Moonshot AI and Z.ai.
+
+The states want independent third-party oversight of high-risk AI models, protection for employees who raise safety concerns, and mandatory reporting of incidents and near misses. They've also asked for a fast-tracked court order against the five US companies.
+
+Anthropic says it disagrees with the claims but supports strong government oversight of AI. OpenAI pointed to steps it has already taken, including stronger testing and independent expert reviews.
+
+Should AI labs need outside approval before releasing new models? 👇
+
+Sources: Reuters, CNBC, CBS News, NPR
+Follow @hearaboutai for everything happening in AI & tech.
+
+#artificialintelligence #technology #openai #anthropic #ainews

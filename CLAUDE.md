@@ -15,9 +15,9 @@ Audience: mostly US. Tone: clear, curious, plain English, never hype or clickbai
 - The Meta System User token is a network secret on the cloud environment **haa-automation**.
   The proxy adds it to requests to `graph.facebook.com`. It is not in any file or variable.
 - `hap/graph.py` fetches the Page token at runtime. **Never print, log or save any token.**
-- Instagram allows 100 API posts per 24 hours. We post about 10.
-- Times: the owner works in Indian time (IST, UTC+5:30). Runs are at :11 past each hour, 5:11 pm to 2:11 am IST
-  (6:41 am to 3:41 pm US Eastern). Always talk to the owner in IST.
+- Instagram allows 100 API posts per 24 hours. We post up to 24 (one Reel an hour).
+- Times: the owner works in Indian time (IST, UTC+5:30). Runs are every hour at :11 past, around the clock.
+  Always talk to the owner in IST.
 
 ## Repo map
 
@@ -47,7 +47,7 @@ Audience: mostly US. Tone: clear, curious, plain English, never hype or clickbai
 
 # Scheduled posting run
 
-Each scheduled run makes and publishes **exactly one post**, then stops. Work in a fresh folder
+Each scheduled run makes and publishes **exactly one Reel**, then stops. Work in a fresh folder
 `runs/<YYYYMMDD-HHMM>-<slug>/` (git ignored). Do not edit code, commit or push during a run.
 
 ### 0. Setup
@@ -75,8 +75,8 @@ python3 -m hap.post --recent        # what we already posted: never repeat a sto
 - **Fact check: confirmed by at least 2 reliable outlets (Reuters, AP, Bloomberg, CNBC, NYT, WSJ, BBC, The Verge,
   TechCrunch, Wired, Axios, CNN...) or by the company's own announcement.**
   Ignore "AI daily digest" sites and blogs that summarise other sources: they have published made up stories.
-- Not already posted (compare with `--recent`), and not the same topic as the last 2 posts.
-- Prefer a story you can get a **real visual** for (step 3). If nothing qualifies, **post nothing** and say why.
+- Not already posted (compare with `--recent`), and not the same company or topic as the last 3 posts.
+- It must have an **official video clip** (step 3): we post Reels only. A story without one is skipped. If nothing qualifies, **post nothing** and say why.
 
 ### 3. Get the visual (allowed sources only)
 Allowed: the company's own images and videos (blog posts, newsroom, press kit, official YouTube channel),
@@ -94,9 +94,8 @@ and other creators' videos.
 - Logos: `npm pack simple-icons` then use `package/icons/<name>.svg`.
 - Look at the visual before using it (extract a frame with ffmpeg and view it).
 
-### 4. Choose the format
-- **Reel** when you have a real video clip (preferred, about 2 of every 3 posts).
-- **Carousel** when you have a strong photo and a story with several facts (lists, lawsuits, launches with many features).
+### 4. Format: Reel
+- **Reels only** (the owner's choice, December 2026). Do not post carousels; the carousel template is kept for later.
 - **Every Reel has sound.** `hap.post` handles it automatically (`hap/music.py`):
   - The clip has sound: the original sound is kept.
   - The clip is silent: a background track from `brand/music/` is added and its credit line

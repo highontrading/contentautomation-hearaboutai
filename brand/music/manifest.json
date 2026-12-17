@@ -1,0 +1,196 @@
+{
+ "note": "Background music for Reels whose clip has no sound. All tracks: Kevin MacLeod (incompetech.com), licensed under Creative Commons Attribution 4.0. Each file is a 45 second excerpt, volume levelled. Credit is required: hap.post adds the credit line to the caption automatically.",
+ "license": "CC BY 4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "tracks": [
+  {
+   "file": "voxel-revolution.m4a",
+   "title": "Voxel Revolution",
+   "artist": "Kevin MacLeod",
+   "moods": [
+    "tech",
+    "upbeat",
+    "launch"
+   ],
+   "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Voxel%20Revolution.mp3",
+   "excerpt_start_seconds": 14
+  },
+  {
+   "file": "digital-lemonade.m4a",
+   "title": "Digital Lemonade",
+   "artist": "Kevin MacLeod",
+   "moods": [
+    "tech",
+    "upbeat",
+    "consumer"
+   ],
+   "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Digital%20Lemonade.mp3",
+   "excerpt_start_seconds": 43
+  },
+  {
+   "file": "pixelland.m4a",
+   "title": "Pixelland",
+   "artist": "Kevin MacLeod",
+   "moods": [
+    "gaming",
+    "playful"
+   ],
+   "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Pixelland.mp3",
+   "excerpt_start_seconds": 126
+  },
+  {
+   "file": "itty-bitty-8-bit.m4a",
+   "title": "Itty Bitty 8 Bit",
+   "artist": "Kevin MacLeod",
+   "moods": [
+    "gaming",
+    "playful"
+   ],
+   "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Itty%20Bitty%208%20Bit.mp3",
+   "excerpt_start_seconds": 24
+  },
+  {
+   "file": "inspired.m4a",
+   "title": "Inspired",
+   "artist": "Kevin MacLeod",
+   "moods": [
+    "uplifting",
+    "health",
+    "education"
+   ],
+   "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Inspired.mp3",
+   "excerpt_start_seconds": 76
+  },
+  {
+   "file": "ouroboros.m4a",
+   "title": "Ouroboros",
+   "artist": "Kevin MacLeod",
+   "moods": [
+    "dramatic",
+    "big news",
+    "tech"
+   ],
+   "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ouroboros.mp3",
+   "excerpt_start_seconds": 111
+  },
+  {
+   "file": "night-vigil.m4a",
+   "title": "Night Vigil",
+   "artist": "Kevin MacLeod",
+   "moods": [
+    "serious",
+    "legal",
+    "security"
+   ],
+   "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Night%20Vigil.mp3",
+   "excerpt_start_seconds": 149
+  },
+  {
+   "file": "chill-wave.m4a",
+   "title": "Chill Wave",
+   "artist": "Kevin MacLeod",
+   "moods": [
+    "chill",
+    "consumer"
+   ],
+   "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Chill%20Wave.mp3",
+   "excerpt_start_seconds": 18
+  },
+  {
+   "file": "edm-detection-mode.m4a",
+   "title": "EDM Detection Mode",
+   "artist": "Kevin MacLeod",
+   "moods": [
+    "energetic",
+    "launch",
+    "robots"
+   ],
+   "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/EDM%20Detection%20Mode.mp3",
+   "excerpt_start_seconds": 15
+  },
+  {
+   "file": "electrodoodle.m4a",
+   "title": "Electrodoodle",
+   "artist": "Kevin MacLeod",
+   "moods": [
+    "playful",
+    "light",
+    "consumer"
+   ],
+   "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Electrodoodle.mp3",
+   "excerpt_start_seconds": 120
+  },
+  {
+   "file": "tech-talk.m4a",
+   "title": "Tech Talk",
+   "artist": "Kevin MacLeod",
+   "moods": [
+    "tech",
+    "business"
+   ],
+   "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Tech%20Talk.mp3",
+   "excerpt_start_seconds": 24
+  },
+  {
+   "file": "future-gladiator.m4a",
+   "title": "Future Gladiator",
+   "artist": "Kevin MacLeod",
+   "moods": [
+    "epic",
+    "big news",
+    "robots",
+    "space"
+   ],
+   "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Future%20Gladiator.mp3",
+   "excerpt_start_seconds": 148
+  },
+  {
+   "file": "overcast.m4a",
+   "title": "Overcast",
+   "artist": "Kevin MacLeod",
+   "moods": [
+    "serious",
+    "calm",
+    "jobs"
+   ],
+   "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Overcast.mp3",
+   "excerpt_start_seconds": 129
+  },
+  {
+   "file": "movement-proposition.m4a",
+   "title": "Movement Proposition",
+   "artist": "Kevin MacLeod",
+   "moods": [
+    "business",
+    "finance",
+    "upbeat"
+   ],
+   "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Movement%20Proposition.mp3",
+   "excerpt_start_seconds": 49
+  },
+  {
+   "file": "brain-dance.m4a",
+   "title": "Brain Dance",
+   "artist": "Kevin MacLeod",
+   "moods": [
+    "tech",
+    "mysterious",
+    "research"
+   ],
+   "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Brain%20Dance.mp3",
+   "excerpt_start_seconds": 149
+  },
+  {
+   "file": "ice-flow.m4a",
+   "title": "Ice Flow",
+   "artist": "Kevin MacLeod",
+   "moods": [
+    "futuristic",
+    "chill",
+    "research"
+   ],
+   "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ice%20Flow.mp3",
+   "excerpt_start_seconds": 50
+  }
+ ]
+}

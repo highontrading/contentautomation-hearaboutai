@@ -77,6 +77,12 @@ def recent_posts(limit=40):
              "first_line": (m.get("caption") or "").split("\n")[0][:160]} for m in d.get("data", [])]
 
 
+def recent_captions(limit=8):
+    """Full captions of the latest posts (used to avoid repeating the same music track)."""
+    d = g.get(f"{g.IG_USER_ID}/media", fields="caption", limit=str(limit))
+    return [m.get("caption") or "" for m in d.get("data", [])]
+
+
 def valid_handles(handles):
     """Which @handles are real Instagram business/creator accounts (safe to mention)."""
     ok = {}

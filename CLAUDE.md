@@ -24,6 +24,8 @@ Audience: mostly US. Tone: clear, curious, plain English, never hype or clickbai
 | Path | What |
 |---|---|
 | `brand/` | Logo, fonts (Sora, Inter), colours (`brand.json`), halftone textures |
+| `brand/music/` | Free background music for silent clips (CC BY 4.0, `manifest.json` lists moods) |
+| `hap/music.py` | Keeps the clip's sound or adds library music; blocks silent Reels |
 | `render/reel.html`, `render/render-reel.mjs` | Reel template and renderer (1080x1920 MP4) |
 | `render/carousel.html`, `render/render-carousel.mjs` | Carousel template and renderer (1080x1350 JPEG) |
 | `hap/post.py` | Render, check caption, publish to Instagram then Facebook |
@@ -95,18 +97,24 @@ and other creators' videos.
 ### 4. Choose the format
 - **Reel** when you have a real video clip (preferred, about 2 of every 3 posts).
 - **Carousel** when you have a strong photo and a story with several facts (lists, lawsuits, launches with many features).
-- **Reels must have sound.** A silent Reel looks unfinished. Check the clip:
-  `ffprobe -v error -select_streams a -show_entries stream=codec_name -of csv=p=0 clip.mp4`
-  (no output means no sound). If it has sound, always set `"audio": true` in `media` so the original sound is kept.
-  Official YouTube videos almost always have sound; blog page `.mp4` files are often silent.
-  If the only good clip is silent, find another official clip with sound, or make a carousel instead.
-  Never post a silent Reel.
+- **Every Reel has sound.** `hap.post` handles it automatically (`hap/music.py`):
+  - The clip has sound: the original sound is kept.
+  - The clip is silent: a background track from `brand/music/` is added and its credit line
+    (`Music: "<title>" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0`) is put in the caption
+    under the `Source:`/`Video:` lines. Do not remove that line: the licence requires it.
+  - It refuses to publish a render that is silent.
+  - To match the story, set `"music_mood"` in the spec: `tech`, `upbeat`, `launch`, `consumer`, `gaming`, `playful`,
+    `uplifting`, `health`, `education`, `dramatic`, `big news`, `serious`, `legal`, `security`, `chill`, `energetic`,
+    `robots`, `business`, `finance`, `epic`, `space`, `calm`, `jobs`, `mysterious`, `research`, `futuristic`
+    (see `brand/music/manifest.json`). Or set `"music": "<path>"` to pick one file.
+  - Prefer clips with their own sound (official YouTube videos usually have it). Never use music from other
+    sources (Instagram sounds, songs, other creators' audio).
 
 ### 5. Write the spec
 Reel (`samples/2026-12-17-gemini-agent-reel.json` is the approved example):
 ```json
 { "layout": "clip", "kicker": "NEW", "headline": "... *accent* ...",
-  "media": { "type": "video", "src": "clip.mp4", "audio": true }, "duration": 18.0,
+  "media": { "type": "video", "src": "clip.mp4" }, "music_mood": "tech", "duration": 18.0,
   "beats": [ { "text": "... *accent* ...", "seconds": 6.0 } ] }
 ```
 Kickers: `JUST IN`, `NEW`, `BREAKING` (only for truly big news), `WATCH`, or none. `duration` = clip length.
@@ -136,6 +144,8 @@ Structure:
 ```bash
 python3 -m hap.post runs/<folder>/spec.json --caption runs/<folder>/caption.txt --dry-run
 ```
+For a Reel the output shows `"sound"`: the original sound, or which music track it added (the credit line is
+added to the caption for you; the final caption is in `*.final.caption.txt`). Publish with your own `caption.txt`.
 Look at 2 or 3 frames or slides from `out/`, fix anything that looks wrong (text overflow, black clip, bad crop). Then:
 ```bash
 python3 -m hap.post runs/<folder>/spec.json --caption runs/<folder>/caption.txt

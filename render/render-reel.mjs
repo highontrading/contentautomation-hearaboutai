@@ -1,7 +1,8 @@
 // Render a Hear About AI Reel from a JSON spec.
 //   node render/render-reel.mjs <spec.json> <out.mp4>
 // Spec: { layout?:"clip", headline, kicker?, beats:[{text, seconds}], duration?, media?:{type:"image"|"video", src, audio?:true}, music?, endCard? }
-// media.audio:true keeps the clip's own sound (only if the clip has an audio stream).
+// media.audio:true keeps the clip's own sound (only if the clip has an audio stream). music: a track used instead.
+// hap/post.py decides this (hap/music.py): a Reel is never published without sound.
 // Text in *asterisks* is shown in the accent colour.
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
@@ -53,7 +54,7 @@ if (video) {
   filter = `color=c=0x050608:s=1080x1920:r=${FPS}:d=${duration}[base];[base][0:v]overlay=0:0:format=auto[v]`;
 }
 const clipAudio = video && spec.media.audio === true && !spec.music;  // keep the clip's own sound
-const afilter = clipAudio ? `[1:a]aresample=44100,afade=t=out:st=${Math.max(0, duration - 0.8)}:d=0.8[a]` : spec.music ? `[${audioIn}:a]volume=0.55,afade=t=out:st=${Math.max(0, duration - 1.2)}:d=1.2[a]` : `[${audioIn}:a]anull[a]`;
+const afilter = clipAudio ? `[1:a]aresample=44100,afade=t=out:st=${Math.max(0, duration - 0.8)}:d=0.8[a]` : spec.music ? `[${audioIn}:a]volume=0.8,afade=t=out:st=${Math.max(0, duration - 1.2)}:d=1.2[a]` : `[${audioIn}:a]anull[a]`;
 args.push('-filter_complex', `${filter};${afilter}`, '-map', '[v]', '-map', '[a]', '-t', String(duration),
   '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
   '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-movflags', '+faststart', outPath);

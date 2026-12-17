@@ -5,6 +5,10 @@
   python3 -m hap.post --handles openai anthropicai google   # check @mentions exist
 
 A spec with "slides" is a carousel; anything else is a Reel (see render/*.mjs).
+
+Every Reel gets sound (hap/music.py): the clip's own sound when it has any, otherwise a track
+from brand/music/ (pick a mood with "music_mood", or a file with "music"). The music credit is
+added to the caption automatically, and a silent render is never published.
 """
 import argparse
 import json
@@ -15,6 +19,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from . import music
 from . import publish as pub
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -87,15 +92,35 @@ def main():
     caption = Path(a.caption).read_text().strip()
     kind = "carousel" if "slides" in spec else "reel"
 
-    problems = check_caption(caption)
-    if problems:
-        sys.exit("Caption rejected:\n  " + "\n  ".join(problems))
     if not a.dry_run and not enabled():
         sys.exit("Automation is paused (config/automation.json has enabled: false). Nothing posted.")
 
     slug = spec_path.stem
-    files = render(spec_path, kind, slug)
+    sound = None
+    render_spec = spec_path
+    if kind == "reel":
+        try:
+            recent = pub.recent_captions()
+        except Exception:
+            recent = []
+        sound, track = music.choose_audio(spec, spec_path.parent, recent)
+        if track:
+            caption = music.add_credit(caption, track)
+        render_spec = spec_path.with_name(slug + ".final.json")
+        render_spec.write_text(json.dumps(spec, indent=1, ensure_ascii=False))
+
+    problems = check_caption(caption)
+    if problems:
+        sys.exit("Caption rejected:\n  " + "\n  ".join(problems))
+
+    files = render(render_spec, kind, slug)
     result = {"kind": kind, "files": [str(f) for f in files], "time": datetime.now(timezone.utc).isoformat()}
+    if kind == "reel":
+        result["sound"] = sound
+        result["mean_volume_db"] = music.assert_has_sound(files[0])
+        final_caption = spec_path.with_name(slug + ".final.caption.txt")
+        final_caption.write_text(caption)
+        result["caption_file"] = str(final_caption)
     if a.dry_run:
         print(json.dumps(result | {"dry_run": True}, indent=1))
         return

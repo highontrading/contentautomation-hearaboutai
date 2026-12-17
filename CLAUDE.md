@@ -16,6 +16,8 @@ Audience: mostly US. Tone: clear, curious, plain English, never hype or clickbai
   The proxy adds it to requests to `graph.facebook.com`. It is not in any file or variable.
 - `hap/graph.py` fetches the Page token at runtime. **Never print, log or save any token.**
 - Instagram allows 100 API posts per 24 hours. We post about 10.
+- Times: the owner works in Indian time (IST, UTC+5:30). Runs are at :11 past each hour, 5:11 pm to 2:11 am IST
+  (6:41 am to 3:41 pm US Eastern). Always talk to the owner in IST.
 
 ## Repo map
 
@@ -93,8 +95,12 @@ and other creators' videos.
 ### 4. Choose the format
 - **Reel** when you have a real video clip (preferred, about 2 of every 3 posts).
 - **Carousel** when you have a strong photo and a story with several facts (lists, lawsuits, launches with many features).
-- Check the clip for sound: `ffprobe -v error -select_streams a -show_entries stream=codec_name -of csv=p=0 clip.mp4`.
-  If it has meaningful sound, set `"audio": true` in `media`.
+- **Reels must have sound.** A silent Reel looks unfinished. Check the clip:
+  `ffprobe -v error -select_streams a -show_entries stream=codec_name -of csv=p=0 clip.mp4`
+  (no output means no sound). If it has sound, always set `"audio": true` in `media` so the original sound is kept.
+  Official YouTube videos almost always have sound; blog page `.mp4` files are often silent.
+  If the only good clip is silent, find another official clip with sound, or make a carousel instead.
+  Never post a silent Reel.
 
 ### 5. Write the spec
 Reel (`samples/2026-12-17-gemini-agent-reel.json` is the approved example):

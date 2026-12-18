@@ -6,10 +6,11 @@
 - If YouTube answers "Too Many Requests" or "Sign in to confirm you're not a bot", it waits and tries
   again (3 tries in all). It does not try to get around the check.
 - If the environment variable YT_COOKIES holds a YouTube cookies file (Netscape format, from a separate
-  Google account made only for this), it is used to sign in. The cookies are written to a private temp
+  Google account made only for this; plain text or one line of base64), it is used to sign in. The cookies are written to a private temp
   file, deleted afterwards, and never printed.
 Exit code 0 and the file exists on success; exit code 3 means YouTube blocked every try.
 """
+import base64
 import os
 import subprocess
 import sys
@@ -21,10 +22,16 @@ BLOCKED = ("not a bot", "429", "Too Many Requests", "Sign in to confirm")
 
 def download(url, start, end, out, tries=3, wait=75):
     cookie_file = None
-    if os.environ.get("YT_COOKIES"):
+    raw = os.environ.get("YT_COOKIES", "").strip()
+    if raw:
+        if "\t" not in raw:  # saved as one line of base64 (easier to paste into a settings field)
+            try:
+                raw = base64.b64decode(raw).decode()
+            except ValueError:
+                pass
         fd, cookie_file = tempfile.mkstemp(prefix="ytc_", suffix=".txt")
         with os.fdopen(fd, "w") as f:
-            f.write(os.environ["YT_COOKIES"])
+            f.write(raw if raw.endswith("\n") else raw + "\n")
         os.chmod(cookie_file, 0o600)
     try:
         for i in range(tries):

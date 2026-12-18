@@ -39,6 +39,7 @@ Audience: mostly US. Tone: clear, curious, plain English, never hype or clickbai
 ## Brand rules (approved templates, do not redesign during runs)
 
 - Colours: background `#050608`, text `#F2EFEA`, accent `#9CC8DA`. Accent words in specs are written `*like this*`.
+- Reel background is **solid black** (`#050608`), no dot texture (the owner's choice). Do not add `"texture"` to specs.
 - **No sources, credits or URLs on images or videos.** Sources go only in the caption.
 - Reels: real footage. Use `"layout": "clip"`: logo, optional kicker, headline above the clip,
   1 to 4 short captions (`beats`) under it. Keep Reels **10 to 30 seconds**.

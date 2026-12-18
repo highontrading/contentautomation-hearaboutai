@@ -108,11 +108,18 @@ window.setup = async (spec) => {
   return { duration: total + END, panel: hole };
 };
 
-// halftone background
+// background: solid black by default (spec.texture:'halftone' brings back the dot texture)
 const ctx=$('bg').getContext('2d');
 function drawBg(t){
   ctx.clearRect(0,0,W,H);
   ctx.fillStyle='#050608'; ctx.fillRect(0,0,W,H);
+  if (S.texture==='halftone') drawDots(t);  // default: solid black (owner's choice); dots only if a spec asks
+  if (hole){ // punch a rounded hole for the video underneath
+    ctx.save(); ctx.globalCompositeOperation='destination-out'; ctx.fillStyle='#000'; ctx.beginPath();
+    ctx.roundRect(hole.x,hole.y,hole.w,hole.h,hole.r); ctx.fill(); ctx.restore();
+  }
+}
+function drawDots(t){
   const blobs=[
     {x:900+120*Math.sin(t*.35), y:380+90*Math.cos(t*.27), r:520, k:1.0},
     {x:120+100*Math.cos(t*.31), y:1650+120*Math.sin(t*.22), r:560, k:.95},
@@ -132,10 +139,6 @@ function drawBg(t){
     const c=v>0.55? [239,235,230] : [Math.round(70+v*120),Math.round(95+v*120),Math.round(110+v*110)];
     ctx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${0.2+0.75*v})`;
     ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.fill();
-  }
-  if (hole){ // punch a rounded hole for the video underneath
-    ctx.save(); ctx.globalCompositeOperation='destination-out'; ctx.fillStyle='#000'; ctx.beginPath();
-    ctx.roundRect(hole.x,hole.y,hole.w,hole.h,hole.r); ctx.fill(); ctx.restore();
   }
 }
 

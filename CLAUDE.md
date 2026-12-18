@@ -25,6 +25,7 @@ Audience: mostly US. Tone: clear, curious, plain English, never hype or clickbai
 |---|---|
 | `brand/` | Logo, fonts (Sora, Inter), colours (`brand.json`), halftone textures |
 | `brand/music/` | Free background music for silent clips (CC BY 4.0, `manifest.json` lists moods) |
+| `hap/clip.py` | Downloads official YouTube clips with yt-dlp (retries, optional sign in cookies) |
 | `hap/music.py` | Keeps the clip's sound or adds library music; blocks silent Reels |
 | `render/reel.html`, `render/render-reel.mjs` | Reel template and renderer (1080x1920 MP4) |
 | `render/carousel.html`, `render/render-carousel.mjs` | Carousel template and renderer (1080x1350 JPEG) |
@@ -53,7 +54,7 @@ Each scheduled run makes and publishes **exactly one Reel**, then stops. Work in
 ### 0. Setup
 ```bash
 python3 -c "import json;print(json.load(open('config/automation.json'))['enabled'])"   # false: stop now
-pip install -q yt-dlp 2>/dev/null || true
+pip install -q -U "yt-dlp[default]" 2>/dev/null || true   # yt-dlp plus its JavaScript helper
 python3 -m hap.post --recent        # what we already posted: never repeat a story
 ```
 
@@ -65,7 +66,7 @@ python3 -m hap.post --recent        # what we already posted: never repeat a sto
 - **Hacker News** top stories: `https://hacker-news.firebaseio.com/v0/topstories.json` then `/v0/item/<id>.json`.
 - **Official company blogs and newsrooms** (blog.google, openai.com/news, anthropic.com/news, nvidianews.nvidia.com,
   apple.com/newsroom, about.fb.com/news, microsoft.com/en-us/research/blog, etc.).
-- **Official YouTube channels** (list with `yt-dlp --flat-playlist --playlist-end 8 --print "%(id)s | %(title)s | %(duration)s" https://www.youtube.com/@<channel>/videos`):
+- **Official YouTube channels** (list with `yt-dlp --js-runtimes node --flat-playlist --playlist-end 8 --print "%(id)s | %(title)s | %(duration)s" https://www.youtube.com/@<channel>/videos`):
   `@Google`, `@googledeepmind`, `@OpenAI`, `@anthropic-ai`, `@NVIDIA`, `@Apple`, `@Microsoft`, `@Meta`, `@BostonDynamics`, `@Tesla`, `@Samsung`.
 - Reddit, X and Bluesky are **blocked** from this environment without accounts. Do not try to get around that.
 
@@ -86,8 +87,11 @@ company logos from the `simple-icons` npm package.
 and other creators' videos.
 
 - Company blog videos: find `.mp4` links in the page HTML (`curl -sL -A "Mozilla/5.0" <url>`).
-- YouTube clip (official channel only), best 10 to 30 seconds:
-  `yt-dlp -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]" --download-sections "*00:12-00:38" -o clip.mp4 <url>`
+- YouTube clip (official channel only), best 10 to 30 seconds, with yt-dlp through the wrapper:
+  `python3 -m hap.clip <url> 00:12 00:38 runs/<folder>/clip.mp4`
+  It waits and retries if YouTube shows its bot check, and signs in with `YT_COOKIES` if the environment has it.
+  Exit code 3 means YouTube blocked every try: get the clip from the company's newsroom or blog `.mp4` instead,
+  or pick another story. Never try to get around the bot check another way (proxies, other accounts, token tools).
 - Wikimedia Commons search (send a User-Agent or you get HTTP 429):
   `curl -s -G -A "HearAboutAIBot/0.1 (https://www.instagram.com/hearaboutai/)" https://commons.wikimedia.org/w/api.php --data-urlencode "action=query" --data-urlencode "format=json" --data-urlencode "generator=search" --data-urlencode "gsrnamespace=6" --data-urlencode "gsrlimit=5" --data-urlencode "gsrsearch=<terms>" --data-urlencode "prop=imageinfo" --data-urlencode "iiprop=url|size|extmetadata" --data-urlencode "iiurlwidth=1600"`
   Check `LicenseShortName` in the result.

@@ -98,7 +98,7 @@ def add_credit(caption, track):
     if line in caption:
         return caption
     lines = caption.split("\n")
-    src = [i for i, l in enumerate(lines) if l.strip().startswith(("Video:", "Source:"))]
+    src = [i for i, l in enumerate(lines) if l.strip().startswith(("Video:", "Images:", "Source:"))]
     if src:
         lines.insert(src[-1] + 1, line)
         return "\n".join(lines)

@@ -25,6 +25,7 @@ Audience: mostly US. Tone: clear, curious, plain English, never hype or clickbai
 |---|---|
 | `brand/` | Logo, fonts (Sora, Inter), colours (`brand.json`), halftone textures |
 | `brand/music/` | Free background music for silent clips (CC BY 4.0, `manifest.json` lists moods) |
+| `hap/photoclip.py` | Turns 1 to 4 official photos into a moving clip (photo Reels) |
 | `hap/clip.py` | Downloads official YouTube clips with yt-dlp (retries, optional sign in cookies) |
 | `hap/music.py` | Keeps the clip's sound or adds library music; blocks silent Reels |
 | `render/reel.html`, `render/render-reel.mjs` | Reel template and renderer (1080x1920 MP4) |
@@ -77,7 +78,8 @@ python3 -m hap.post --recent        # what we already posted: never repeat a sto
   TechCrunch, Wired, Axios, CNN...) or by the company's own announcement.**
   Ignore "AI daily digest" sites and blogs that summarise other sources: they have published made up stories.
 - Not already posted (compare with `--recent`), and not the same company or topic as the last 3 posts.
-- It must have an **official video clip** (step 3): we post Reels only. A story without one is skipped. If nothing qualifies, **post nothing** and say why.
+- It must have an **official video clip or official photos** (step 3): we post Reels only, and a photo Reel is fine
+  when there is no video. A story with neither is skipped. If nothing qualifies, **post nothing** and say why.
 
 ### 3. Get the visual (allowed sources only)
 Allowed: the company's own images and videos (blog posts, newsroom, press kit, official YouTube channel),
@@ -86,12 +88,24 @@ company logos from the `simple-icons` npm package.
 **Not allowed:** photos from news articles (usually Getty, AP, Reuters, AFP, Bloomberg), stock photo sites,
 and other creators' videos.
 
-- Company blog videos: find `.mp4` links in the page HTML (`curl -sL -A "Mozilla/5.0" <url>`).
+**Where to get the clip, in this order** (stop at the first that works):
+1. **Newsroom or blog video files:** find `.mp4` links in the announcement page HTML (`curl -sL -A "Mozilla/5.0" <url> | grep -o 'https[^"]*\.mp4'`).
+   Also the company's media pages (nvidianews.nvidia.com/multimedia, apple.com/newsroom, news.samsung.com, blog.google,
+   openai.com/news, anthropic.com/news). These files are often silent: that is fine, music is added.
+2. **Official YouTube channel** with `hap.clip` (below).
+3. **Vimeo** when the company's own page links a Vimeo video: `yt-dlp -o clip.mp4 <vimeo url>` (then trim with ffmpeg).
+4. **Wikimedia Commons videos** with a free licence: the Commons search below with `gsrsearch=<terms> filetype:video`
+   (NASA, government and conference videos). On HTTP 429 wait 60 seconds and try once more.
+5. **No video anywhere: make a photo Reel.** Take 2 to 4 official photos (the announcement page, newsroom, press kit;
+   press images there are fine even when they show a partner's product) or free licence Commons photos, then
+   `python3 -m hap.photoclip runs/<folder>/clip.mp4 --seconds 18 a.jpg b.jpg c.jpg`
+   It makes a slow zoom slideshow sized for the Reel; use it as the spec's video `src`. Music is added automatically.
+   Use photos at least 1200 pixels wide, look at the frames, and in the caption write `Images: <company>` instead of `Video:`.
 - YouTube clip (official channel only), best 10 to 30 seconds, with yt-dlp through the wrapper:
-  `python3 -m hap.clip <url> 00:12 00:38 runs/<folder>/clip.mp4`
+  `python3 -m hap.clip <url> 00:12 00:38 runs/<folder>/clip.mp4`  (this is source 2 above)
   It waits and retries if YouTube shows its bot check, and signs in with `YT_COOKIES` if the environment has it.
   Exit code 3 means YouTube blocked every try: get the clip from the company's newsroom or blog `.mp4` instead,
-  or pick another story. Never try to get around the bot check another way (proxies, other accounts, token tools).
+  or pick another story. Never try to get around the bot check another way (proxies, token tools, or any account other than `YT_COOKIES`).
 - Wikimedia Commons search (send a User-Agent or you get HTTP 429):
   `curl -s -G -A "HearAboutAIBot/0.1 (https://www.instagram.com/hearaboutai/)" https://commons.wikimedia.org/w/api.php --data-urlencode "action=query" --data-urlencode "format=json" --data-urlencode "generator=search" --data-urlencode "gsrnamespace=6" --data-urlencode "gsrlimit=5" --data-urlencode "gsrsearch=<terms>" --data-urlencode "prop=imageinfo" --data-urlencode "iiprop=url|size|extmetadata" --data-urlencode "iiurlwidth=1600"`
   Check `LicenseShortName` in the result.
@@ -104,7 +118,7 @@ and other creators' videos.
   - The clip has sound: the original sound is kept.
   - The clip is silent: a background track from `brand/music/` is added and its credit line
     (`Music: "<title>" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0`) is put in the caption
-    under the `Source:`/`Video:` lines. Do not remove that line: the licence requires it.
+    under the `Source:`/`Video:`/`Images:` lines. Do not remove that line: the licence requires it.
   - It refuses to publish a render that is silent.
   - To match the story, set `"music_mood"` in the spec: `tech`, `upbeat`, `launch`, `consumer`, `gaming`, `playful`,
     `uplifting`, `health`, `education`, `dramatic`, `big news`, `serious`, `legal`, `security`, `chill`, `energetic`,
@@ -137,7 +151,7 @@ Structure:
 2. Two to four short paragraphs of detail: who, what, when, where, numbers, quotes.
 3. One paragraph on why it matters or what happens next.
 4. A question for the comments.
-5. `Source: <outlet>, <outlet>` and, for Reels, `Video: <company>`.
+5. `Source: <outlet>, <outlet>` and `Video: <company>` (or `Images: <company>` for a photo Reel).
 6. `Follow @hearaboutai for everything happening in AI and tech, every day.`
 7. @mentions of the companies or people involved. Check each one first with
    `python3 -m hap.post --handles <handle> <handle>` and only use handles that return a number.

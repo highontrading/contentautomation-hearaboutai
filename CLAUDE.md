@@ -90,10 +90,11 @@ company logos from the `simple-icons` npm package.
 and other creators' videos.
 
 **Where to get the clip, in this order** (stop at the first that works):
-1. **Newsroom or blog video files:** find `.mp4` links in the announcement page HTML (`curl -sL -A "Mozilla/5.0" <url> | grep -o 'https[^"]*\.mp4'`).
+1. **Official YouTube channel** with `hap.clip` (below). Signed in with `YT_COOKIES`, so it usually works, and these
+   videos have real sound. Check this first.
+2. **Newsroom or blog video files:** find `.mp4` links in the announcement page HTML (`curl -sL -A "Mozilla/5.0" <url> | grep -o 'https[^"]*\.mp4'`).
    Also the company's media pages (nvidianews.nvidia.com/multimedia, apple.com/newsroom, news.samsung.com, blog.google,
    openai.com/news, anthropic.com/news). These files are often silent: that is fine, music is added.
-2. **Official YouTube channel** with `hap.clip` (below).
 3. **Vimeo** when the company's own page links a Vimeo video: `yt-dlp -o clip.mp4 <vimeo url>` (then trim with ffmpeg).
 4. **Wikimedia Commons videos** with a free licence: the Commons search below with `gsrsearch=<terms> filetype:video`
    (NASA, government and conference videos). On HTTP 429 wait 60 seconds and try once more.
@@ -103,10 +104,10 @@ and other creators' videos.
    It makes a slow zoom slideshow sized for the Reel; use it as the spec's video `src`. Music is added automatically.
    Use photos at least 1200 pixels wide, look at the frames, and in the caption write `Images: <company>` instead of `Video:`.
 - YouTube clip (official channel only), best 10 to 30 seconds, with yt-dlp through the wrapper:
-  `python3 -m hap.clip <url> 00:12 00:38 runs/<folder>/clip.mp4`  (this is source 2 above)
+  `python3 -m hap.clip <url> 00:12 00:38 runs/<folder>/clip.mp4`  (this is source 1 above)
   It waits and retries if YouTube shows its bot check, and signs in with `YT_COOKIES` if the environment has it.
-  Exit code 3 means YouTube blocked every try: get the clip from the company's newsroom or blog `.mp4` instead,
-  or pick another story. Never try to get around the bot check another way (proxies, token tools, or any account other than `YT_COOKIES`).
+  Exit code 3 means YouTube blocked every try (or the cookies expired): go on to source 2, and say in the report
+  that YouTube was blocked so the owner can refresh `YT_COOKIES`. Never try to get around the bot check another way (proxies, token tools, or any account other than `YT_COOKIES`).
 - Wikimedia Commons search (send a User-Agent or you get HTTP 429):
   `curl -s -G -A "HearAboutAIBot/0.1 (https://www.instagram.com/hearaboutai/)" https://commons.wikimedia.org/w/api.php --data-urlencode "action=query" --data-urlencode "format=json" --data-urlencode "generator=search" --data-urlencode "gsrnamespace=6" --data-urlencode "gsrlimit=5" --data-urlencode "gsrsearch=<terms>" --data-urlencode "prop=imageinfo" --data-urlencode "iiprop=url|size|extmetadata" --data-urlencode "iiurlwidth=1600"`
   Check `LicenseShortName` in the result.

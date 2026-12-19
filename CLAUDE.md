@@ -15,9 +15,9 @@ Audience: mostly US. Tone: clear, curious, plain English, never hype or clickbai
 - The Meta System User token is a network secret on the cloud environment **haa-automation**.
   The proxy adds it to requests to `graph.facebook.com`. It is not in any file or variable.
 - `hap/graph.py` fetches the Page token at runtime. **Never print, log or save any token.**
-- Instagram allows 100 API posts per 24 hours. We post up to 24 (one Reel an hour).
-- Times: the owner works in Indian time (IST, UTC+5:30). Runs are every hour at :11 past, around the clock.
-  Always talk to the owner in IST.
+- Instagram allows 100 API posts per 24 hours. We post 4 Reels a day (the owner may raise this later).
+- Times: the owner works in Indian time (IST, UTC+5:30). Runs are at 3:11 am, 7:11 am, 6:11 pm and 10:11 pm IST
+  (7:41 am, 11:41 am, 4:41 pm and 8:41 pm US Eastern). Always talk to the owner in IST.
 
 ## Repo map
 
